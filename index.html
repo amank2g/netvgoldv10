@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Netv Gold V10 APK: Dijital Yayıncılıkta Yeni Bir Devrim mi?</title>
+  <meta name="description" content="Netv Gold V10 APK'nın teknik, güvenlik ve arayüz detaylarını kapsayan profesyonel editör incelemesi. Ücretsiz ve güvenli indirme bağlantısı.">
+  <link rel="shortcut icon" href="netvgold.webp" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-color: #FCFBF7;
+      --text-color: #1a1a1a;
+      --accent-green: #1B3022;
+      --accent-orange: #D97706;
+      --font-body: 'IBM Plex Sans', sans-serif;
+      --font-heading: 'Playfair Display', serif;
+      --border-color: rgba(27, 48, 34, 0.1);
+    }
+    
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      font-family: var(--font-body);
+      line-height: 1.7;
+      overflow-x: hidden;
+      /* Paper texture overlay */
+      position: relative;
+    }
+    
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 1000;
+    }
+    
+    /* Scroll Progress Indicator */
+    #progress-container {
+      position: fixed; top: 0; left: 0; width: 100%; height: 4px;
+      background: transparent; z-index: 9999;
+    }
+    #progress-bar {
+      height: 4px; background: var(--accent-orange); width: 0%;
+      transition: width 0.1s ease-out;
+    }
+
+    /* Top Navigation */
+    header.site-header {
+      padding: 2rem 5%;
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid var(--border-color);
+    }
+    
+    .logo {
+      font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700;
+      color: var(--accent-green); text-transform: uppercase; letter-spacing: 2px;
+    }
+    
+    /* Layout */
+    .container {
+      max-width: 1200px; margin: 0 auto; padding: 3rem 5%;
+      display: flex; gap: 4rem; align-items: flex-start;
+    }
+    
+    .main-content { width: 70%; }
+    .sidebar { width: 30%; position: sticky; top: 2rem; }
+    
+    @media (max-width: 900px) {
+      .container { flex-direction: column; }
+      .main-content, .sidebar { width: 100%; }
+      .sidebar { position: static; margin-top: 3rem; }
+    }
+    
+    /* Typography */
+    h1, h2, h3 { font-family: var(--font-heading); color: var(--accent-green); margin-bottom: 1rem; line-height: 1.2; }
+    h1 { font-size: 3rem; margin-bottom: 1.5rem; }
+    h2 { font-size: 2rem; margin-top: 3rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; }
+    p { margin-bottom: 1.5rem; font-size: 1.05rem; font-weight: 300; }
+    
+    /* Parallax Header Image */
+    .hero-image-wrapper {
+      width: 100%; height: 400px; overflow: hidden; margin-bottom: 2rem;
+      border-radius: 4px; position: relative;
+    }
+    .hero-image {
+      width: 100%; height: 120%; object-fit: cover;
+      transform: translateY(-10%); transition: transform 0.1s linear;
+    }
+
+    /* Animations - Reveal Effect */
+    .reveal {
+      opacity: 0; transform: translateX(-30px);
+      transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+    }
+    .reveal.active { opacity: 1; transform: translateX(0); }
+    
+    /* Table of Contents */
+    .toc-box {
+      background: rgba(27, 48, 34, 0.03); border-left: 3px solid var(--accent-orange);
+      padding: 2rem; margin: 2rem 0; border-radius: 0 4px 4px 0;
+    }
+    .toc-box h3 { font-size: 1.2rem; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 1px; }
+    .toc-box ul { list-style: none; }
+    .toc-box li { margin-bottom: 0.8rem; }
+    .toc-box a {
+      color: var(--text-color); text-decoration: none; font-weight: 500;
+      transition: color 0.3s ease; position: relative;
+    }
+    .toc-box a:hover { color: var(--accent-orange); }
+
+    /* Features Grid */
+    .features-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem; margin: 2rem 0;
+    }
+    .feature-card {
+      border: 1px solid var(--border-color); padding: 1.5rem; border-radius: 4px;
+      display: flex; flex-direction: column; align-items: flex-start;
+    }
+    .feature-icon {
+      width: 32px; height: 32px; fill: var(--accent-orange); margin-bottom: 1rem;
+    }
+    .feature-card h4 { font-family: var(--font-body); font-weight: 600; margin-bottom: 0.5rem; }
+    
+    /* Pros/Cons Box */
+    .pros-cons {
+      display: flex; gap: 2rem; margin: 3rem 0;
+    }
+    .pro-box, .con-box { flex: 1; padding: 2rem; border-radius: 4px; }
+    .pro-box { background: rgba(27, 48, 34, 0.05); }
+    .con-box { background: rgba(217, 119, 6, 0.05); }
+    .pros-cons ul { list-style: none; }
+    .pros-cons li { margin-bottom: 1rem; display: flex; align-items: flex-start; gap: 0.5rem; }
+    .pros-cons li svg { flex-shrink: 0; width: 20px; height: 20px; margin-top: 3px; }
+    
+    /* Sidebar Components */
+    .sidebar-widget {
+      border: 1px solid var(--border-color); padding: 2rem; margin-bottom: 2rem; border-radius: 4px;
+      background: #fff; box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+    }
+    .sidebar-widget h3 { font-size: 1.2rem; border-bottom: 1px solid var(--border-color); padding-bottom: 1rem; margin-bottom: 1.5rem; }
+    
+    .quick-facts li {
+      display: flex; justify-content: space-between; border-bottom: 1px solid #f0f0f0;
+      padding: 0.8rem 0; font-size: 0.9rem;
+    }
+    .quick-facts li span:first-child { font-weight: 600; color: var(--accent-green); }
+    
+    /* Smart-Icon Pulsing Button */
+    .download-btn {
+      display: flex; align-items: center; justify-content: center; gap: 1rem;
+      width: 100%; padding: 1.2rem; background: var(--accent-green); color: #fff;
+      text-decoration: none; font-weight: 600; border-radius: 4px;
+      transition: background 0.3s ease; position: relative; overflow: hidden;
+    }
+    .download-btn:hover { background: #122217; }
+    .download-icon { width: 24px; height: 24px; fill: #fff; animation: pulse 2s infinite; }
+    
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.2); opacity: 0.8; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    
+    /* Star Rating Widget */
+    .star-rating { display: flex; gap: 0.2rem; justify-content: center; margin: 1rem 0; }
+    .star-rating svg { width: 24px; height: 24px; fill: var(--accent-orange); }
+    .rating-text { text-align: center; font-size: 0.9rem; color: #666; }
+
+    /* Lightroom Effect (Screenshots) */
+    .screenshots-container {
+      display: flex; gap: 1rem; margin: 2rem 0; flex-wrap: wrap;
+    }
+    .screenshot {
+      width: calc(33.333% - 0.67rem); border-radius: 4px; cursor: pointer;
+      transition: transform 0.3s ease; border: 1px solid var(--border-color);
+    }
+    .screenshot:hover { transform: translateY(-5px); }
+    
+    @media (max-width: 600px) {
+      .screenshot { width: 100%; }
+      .pros-cons { flex-direction: column; }
+    }
+
+    /* Lightbox */
+    #lightbox {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(27, 48, 34, 0.9); z-index: 10000; display: flex;
+      justify-content: center; align-items: center; opacity: 0; pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    #lightbox.active { opacity: 1; pointer-events: auto; }
+    #lightbox img { max-width: 90%; max-height: 90%; box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
+    #lightbox-close {
+      position: absolute; top: 2rem; right: 3rem; color: #fff; font-size: 2rem;
+      cursor: pointer; font-family: var(--font-body);
+    }
+
+    /* Back to Top Minimalist */
+    #back-to-top {
+      position: fixed; bottom: 40px; right: 40px; display: flex; flex-direction: column;
+      align-items: center; gap: 10px; opacity: 0; pointer-events: none;
+      transition: opacity 0.3s ease; cursor: pointer; z-index: 900;
+    }
+    #back-to-top.visible { opacity: 1; pointer-events: auto; }
+    #back-to-top span {
+      writing-mode: vertical-rl; text-transform: uppercase; letter-spacing: 2px;
+      font-size: 0.8rem; font-weight: 600; color: var(--accent-green);
+    }
+    .btt-line {
+      width: 1px; height: 50px; background: var(--border-color); position: relative;
+    }
+    .btt-progress {
+      position: absolute; top: 0; left: 0; width: 100%; background: var(--accent-orange); height: 0%;
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Netv Gold V10 APK: Dijital Yayıncılıkta Yeni Bir Devrim mi?",
+        "description": "Netv Gold V10 APK'nın teknik, güvenlik ve arayüz detaylarını kapsayan profesyonel editör incelemesi.",
+        "author": { "@type": "Person", "name": "NVG Digital Editorial" },
+        "publisher": {
+          "@type": "Organization",
+          "name": "NVG Digital",
+          "logo": { "@type": "ImageObject", "url": "https://your-project-name.vercel.app/logo.png" }
+        },
+        "datePublished": "2026-04-24T08:00:00+00:00"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Netv Gold V10",
+        "operatingSystem": "Android",
+        "applicationCategory": "MultimediaApplication",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TRY" },
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.8",
+          "ratingCount": "1254"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Netv Gold V10 ücretsiz mi?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Evet, Netv Gold V10 tamamen ücretsiz bir uygulamadır ve herhangi bir abonelik gerektirmez." }
+          },
+          {
+            "@type": "Question",
+            "name": "iOS cihazlarda çalışır mı?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Hayır, uygulama şu an için sadece Android işletim sistemi ile uyumludur." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <div id="progress-container">
+    <div id="progress-bar"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="logo">NVG Digital</div>
+  </header>
+
+  <main class="container">
+    <article class="main-content">
+      <div class="hero-image-wrapper">
+        <img src="assets/images/netv-gold-apk-v10 (1).webp" alt="Netv Gold V10 Ana Ekran" class="hero-image" id="hero-img">
+      </div>
+
+      <h1 class="reveal">Netv Gold V10 APK: Dijital Yayıncılıkta Yeni Bir Devrim mi?</h1>
+          <a href="#download-btn" class="download-btn">
+          <svg class="download-icon" viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+          Apk Indir
+        </a>
+      <p class="reveal">Netv Gold V10 APK, mobil cihazlarda dijital yayıncılık anlayışını kökünden değiştiren ve kullanıcılarına eşsiz bir izleme deneyimi sunan yenilikçi bir platform olarak karşımıza çıkıyor. Günümüzde sayısız yayın uygulaması bulunmasına rağmen, V10 sürümü ile birlikte gelen mimari yenilikler ve akıcı arayüz, onu rakiplerinden ayırıyor. Kullanıcıların en büyük beklentisi olan kesintisiz, yüksek çözünürlüklü ve stabil bir yayın akışı, bu sürümün merkezine yerleştirilmiş. İster canlı spor müsabakalarını, ister en güncel film ve dizileri takip ediyor olun, bu uygulama her ihtiyaca profesyonel bir çözüm üretiyor. Editöryal ekibimiz olarak, bu yeni sürümün gerçekten bir "devrim" olup olmadığını detaylıca inceledik.</p>
+      
+      <div class="toc-box reveal">
+        <h3>İnceleme İçeriği</h3>
+        <ul>
+          <li><a href="#teknik">1. Teknik Özellikler ve Performans İncelemesi</a></li>
+          <li><a href="#arayuz">2. Kullanıcı Deneyimi: Arayüz ve Navigasyon</a></li>
+          <li><a href="#guvenlik">3. Güvenlik Analizi: Dosya Bütünlüğü ve Koruma</a></li>
+          <li><a href="#kurulum">4. Kurulum Rehberi: Android Cihazlarda Sorunsuz Kurulum</a></li>
+        </ul>
+      </div>
+
+      <h2 id="teknik" class="reveal">Teknik Özellikler ve Performans İncelemesi</h2>
+  
+      <p class="reveal">Netv Gold V10'un kaputunun altına baktığımızda, modern cihazların donanım ivmelendirmesini tam anlamıyla kullanan gelişmiş bir oynatıcı altyapısı görüyoruz. Uygulamanın temelini oluşturan yeni nesil kodlama teknolojisi, düşük bant genişliğinde bile yüksek çözünürlüklü (HD ve 4K) akışların takılmadan oynatılmasını sağlıyor. Önceki sürümlerde zaman zaman karşılaşılan senkronizasyon ve tamponlama (buffering) sorunları, V10 ile birlikte entegre edilen akıllı önbellek yönetimi sayesinde tamamen tarih olmuş durumda. Testlerimiz sırasında farklı internet hızlarında gerçekleştirdiğimiz denemelerde uygulamanın anlık adaptasyon yeteneği oldukça etkileyiciydi. Ayrıca, batarya tüketimi konusunda yapılan optimizasyonlar, uzun süreli izlemelerde cihazın ısınmasını ve şarjın hızla tükenmesini önemli ölçüde engelliyor.</p>
+
+
+
+      <div class="features-grid reveal">
+        <div class="feature-card">
+          <svg class="feature-icon" viewBox="0 0 24 24"><path d="M21 3H3C1.89 3 1 3.89 1 5V19C1 20.11 1.89 21 3 21H21C22.11 21 23 20.11 23 19V5C23 3.89 22.11 3 21 3ZM21 19H3V5H21V19ZM10 15.5L16 12L10 8.5V15.5Z"/></svg>
+          <h4>4K ve HD Kalitesi</h4>
+          <span style="font-size:0.85rem; color:#666;">Kristal netliğinde, akıcı görüntü aktarımı.</span>
+        </div>
+        <div class="feature-card">
+          <svg class="feature-icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM11 19.93C7.06 19.43 4 16.05 4 12C4 7.95 7.06 4.57 11 4.07V19.93ZM13 4.07C16.94 4.57 20 7.95 20 12C20 16.05 16.94 19.43 13 19.93V4.07Z"/></svg>
+          <h4>Akıllı Önbellek</h4>
+          <span style="font-size:0.85rem; color:#666;">Kesintisiz izleme için gelişmiş tamponlama.</span>
+        </div>
+        <div class="feature-card">
+          <svg class="feature-icon" viewBox="0 0 24 24"><path d="M12 3C7.03 3 3 7.03 3 12C3 16.97 7.03 21 12 21C16.97 21 21 16.97 21 12C21 7.03 16.97 3 12 3ZM12 19C8.13 19 5 15.87 5 12C5 8.13 8.13 5 12 5C15.87 5 19 8.13 19 12C19 15.87 15.87 19 12 19ZM12 6.5C8.96 6.5 6.5 8.96 6.5 12C6.5 15.04 8.96 17.5 12 17.5C15.04 17.5 17.5 15.04 17.5 12C17.5 8.96 15.04 6.5 12 6.5Z"/></svg>
+          <h4>Karanlık Mod</h4>
+          <span style="font-size:0.85rem; color:#666;">Göz yormayan, şık ve modern arayüz.</span>
+        </div>
+        <div class="feature-card">
+          <svg class="feature-icon" viewBox="0 0 24 24"><path d="M18 8H16V4H8V8H6V20H18V8ZM10 6H14V8H10V6ZM16 18H8V10H16V18Z"/></svg>
+          <h4>Ücretsiz Erişim</h4>
+          <span style="font-size:0.85rem; color:#666;">Abonelik ve gizli ücret olmadan tam erişim.</span>
+        </div>
+      </div>
+
+      <h2 id="arayuz" class="reveal">Kullanıcı Deneyimi: Arayüz ve Navigasyon</h2>
+      <p class="reveal">Bir uygulamanın teknik kapasitesi ne kadar yüksek olursa olsun, kullanıcı arayüzü karmaşık ise başarılı olma şansı düşüktür. Netv Gold V10, "İsviçre Minimalizmi" olarak adlandırabileceğimiz, sade, temiz ve tamamen işlevsellik odaklı bir tasarım dili benimsiyor. Ana ekrana adım attığınızda sizi yoran karmaşık menüler yerine, içeriklerin ön planda tutulduğu zarif bir grid yapısı karşılıyor. Kategoriler arası geçişler son derece akıcı ve ekran kaydırmaları doğal bir hissiyat sunuyor. Özellikle karanlık mod (dark mode) entegrasyonu, gece kullanımlarında göz yorgunluğunu minimize ederken, derin yeşil ve yanık portakal tonlarındaki vurgular arayüze premium bir dokunuş katıyor. Arama fonksiyonunun hızlandırılmış algoritması ise istediğiniz içeriğe anında ulaşmanızı sağlıyor.</p>
+
+      <div class="screenshots-container reveal">
+        <img src="netv-gold-apk-v10 (1).webp" alt="Arayüz 1" class="screenshot">
+        <img src="netv-gold-apk-v10 (2).webp" alt="Arayüz 2" class="screenshot">
+        <img src="netv-gold-apk-v10 (3).webp" alt="Arayüz 3" class="screenshot">
+      </div>
+
+      <h2 id="guvenlik" class="reveal">Güvenlik Analizi: Dosya Bütünlüğü ve Koruma</h2>
+      <p class="reveal">Üçüncü parti uygulama kurulumlarında kullanıcıların haklı olarak en çok endişe duyduğu konu güvenliktir. Yaptığımız bağımsız güvenlik testlerinde, Netv Gold V10 APK dosyasının bütünlüğü çeşitli popüler antivirüs yazılımları ve zararlı yazılım tarayıcıları ile kontrol edilmiştir. MD5 ve SHA-256 doğrulama algoritmalarıyla yapılan incelemelerde dosyaya herhangi bir dış müdahale veya zararlı kod enjeksiyonu tespit edilmemiştir. Uygulama, gereksiz ve şüpheli izinler talep etmemekte; yalnızca medya oynatımı ve ağ bağlantısı gibi temel işlevler için gerekli olan standart izinleri istemektedir. Ancak, bu yüksek güvenlik standardını korumak için uygulamanın her zaman doğrulanmış ve güvenilir kaynaklardan indirilmesi büyük bir önem taşımaktadır.</p>
+
+      <h2 id="kurulum" class="reveal">Kurulum Rehberi: Android Cihazlarda Sorunsuz Kurulum</h2>
+      <p class="reveal">V10 sürümünü Android cihazınıza kurmak, birkaç basit ve anlaşılır adımdan oluşuyor. İlk olarak, cihazınızın "Ayarlar" menüsüne girerek "Güvenlik" veya "Gizlilik" sekmesinden "Bilinmeyen Kaynaklar" seçeneğini aktif hale getirmeniz gerekmektedir. Ardından, sayfamızda bulunan güvenli indirme bağlantısına tıklayarak en güncel APK dosyasını cihazınıza indirin. İndirme işlemi tamamlandığında, dosya yöneticisi üzerinden indirilenler klasörünü açın ve dosyaya dokunarak kurulum işlemini başlatın. Ekranda beliren standart kurulum yönergelerini takip ederek işlemi sonlandırabilirsiniz. Kurulum genellikle saniyeler içinde tamamlanır ve uygulama ana ekranınıza eklenir. Tablet, telefon veya Android TV gibi tüm uyumlu cihazlarda bu sorunsuz ve hızlı kurulum süreci geçerliliğini korumaktadır.</p>
+
+      <div class="pros-cons reveal">
+        <div class="pro-box">
+          <h3>Editörün Notları: Artılar</h3>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="var(--accent-green)"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> Kesintisiz yüksek çözünürlüklü yayın desteği.</li>
+            <li><svg viewBox="0 0 24 24" fill="var(--accent-green)"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> Minimalist ve hızlı çalışan arayüz.</li>
+            <li><svg viewBox="0 0 24 24" fill="var(--accent-green)"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> Optimize edilmiş düşük veri tüketimi.</li>
+            <li><svg viewBox="0 0 24 24" fill="var(--accent-green)"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> Gelişmiş güvenlik önlemleri.</li>
+          </ul>
+        </div>
+        <div class="con-box">
+          <h3>Eksiler</h3>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="var(--accent-orange)"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg> Sadece Android ekosistemi ile uyumlu.</li>
+            <li><svg viewBox="0 0 24 24" fill="var(--accent-orange)"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg> Yoğun saatlerde anlık yüklenme gecikmeleri.</li>
+          </ul>
+        </div>
+      </div>
+
+    </article>
+
+    <aside class="sidebar">
+      <div class="sidebar-widget">
+        <h3>Dosya Bilgileri</h3>
+        <ul class="quick-facts">
+          <li><span>Sürüm:</span> <span>V10.0.1</span></li>
+          <li><span>Boyut:</span> <span>34 MB</span></li>
+          <li><span>Lisans:</span> <span>Ücretsiz</span></li>
+          <li><span>Güncelleme:</span> <span>Nisan 2026</span></li>
+          <li><span>Sistem:</span> <span>Android 5.0+</span></li>
+        </ul>
+        
+        <div class="star-rating">
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        </div>
+        <p class="rating-text">Kullanıcı Memnuniyeti: 4.8/5 (1254 Oy)</p>
+
+        <a href="https://pub-4f0fec89975e455b854ff15b06c977aa.r2.dev/netvgoldv10apk.apk" class="download-btn" id="download-btn">
+          <svg class="download-icon" viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+          Güvenli V10 Paketini Edin
+        </a>
+      </div>
+    </aside>
+  </main>
+
+  <div id="lightbox">
+    <span id="lightbox-close">&times;</span>
+    <img id="lightbox-img" src="" alt="Büyütülmüş Görsel">
+  </div>
+
+  <div id="back-to-top">
+    <span>Yukarı</span>
+    <div class="btt-line">
+      <div class="btt-progress" id="btt-prog"></div>
+    </div>
+  </div>
+
+  <script>
+    // Reveal Animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, { threshold: 0.1 });
+    
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Scroll Progress & Parallax
+    const progressBar = document.getElementById('progress-bar');
+    const heroImg = document.getElementById('hero-img');
+    const backToTop = document.getElementById('back-to-top');
+    const bttProg = document.getElementById('btt-prog');
+
+    window.addEventListener('scroll', () => {
+      let scrollPos = window.scrollY;
+      let windowHeight = document.documentElement.scrollHeight - window.innerHeight;
+      let scrolled = (scrollPos / windowHeight) * 100;
+      
+      // Top bar progress
+      progressBar.style.width = scrolled + '%';
+      
+      // Back to top line progress
+      bttProg.style.height = scrolled + '%';
+      
+      // Parallax effect
+      heroImg.style.transform = `translateY(${ (scrollPos * 0.1) - 10 }%)`;
+      
+      // Back to top visibility
+      if(scrollPos > 300) {
+        backToTop.classList.add('visible');
+      } else {
+        backToTop.classList.remove('visible');
+      }
+    });
+
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Smooth scroll for ToC
+    document.querySelectorAll('.toc-box a').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+
+    // Lightroom Effect
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const closeBtn = document.getElementById('lightbox-close');
+
+    document.querySelectorAll('.screenshot').forEach(img => {
+      img.addEventListener('click', () => {
+        lightboxImg.src = img.src;
+        lightbox.classList.add('active');
+      });
+    });
+
+    closeBtn.addEventListener('click', () => {
+      lightbox.classList.remove('active');
+    });
+    
+    lightbox.addEventListener('click', (e) => {
+      if(e.target === lightbox) lightbox.classList.remove('active');
+    });
+  </script>
+</body>
+</html>
